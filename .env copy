@@ -1,0 +1,3 @@
+#Este archivo contiene el ejemplo de variables de entorno para la configuración de la base de datos MongoDB.
+
+MONGODB_URI="mongodb+srv://<db_user>:<db_password>@<cluster_name>.9gwt6uy.mongodb.net/<database_name>"

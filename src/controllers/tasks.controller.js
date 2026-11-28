@@ -1,54 +1,54 @@
 import * as service from '../services/tasks.service.js'
 
-function validarTask(datos) {
-    if (!datos.title || typeof datos.title !== 'string') {
-        return 'title is required and must be a string'
-    }
-    if (!datos.category || typeof datos.category !== 'string') {
-        return 'category is required and must be a string'
-    }
-    if (typeof datos.completed !== 'boolean') {
-        return 'completed is required and must be true or false'
-    }
-    if (datos.description !== undefined && typeof datos.description !== 'string') {
-        return 'description must be a string'
-    }
-    return null
-}
-
-export function listar(req, res) {
-    const datos = service.listar(req.query)
+export async function listar(req, res) {
+    const datos = await service.listar(req.query)
     res.json({ total: datos.length, datos, status: 200 })
 }
 
-export function obtener(req, res) {
-    const item = service.buscarPorId(Number(req.params.id))
+export async function obtener(req, res) {
+    const item = await service.buscarPorId(req.params.id) //Antes teniamos Number(req.params.id) pero ahora es un string (ObjectId) de mongoDB
     if (!item) return res.status(404).json({ error: 'Tarea no encontrada', status: 404 })
     res.json(item)
 }
 
-export function crear(req, res) {
-    const error = validarTask(req.body)
-    if (error) return res.status(400).json({ error: error, status: 400 })
-
-    const nuevo = service.crear(req.body)
+export async function crear(req, res) {
+    let nuevo;
+    try {
+        nuevo = await service.crear(req.body)
+    }
+    // ahora la validación de los campos se hace en el service usando el schema, no en el controller
+    catch (error) {
+        if (error.name === "ValidationError") {
+            const errores = Object.values(error.errors).map(e => e.message)
+            return res.status(400).json({ errores })
+        }
+        res.status(500).json({ message: error.message })
+    }
     res.status(201).json({ data: nuevo, status: 201 })
 }
 
-export function actualizar(req, res) {
-    const item = service.buscarPorId(Number(req.params.id))
+export async function actualizar(req, res) {
+    const item = await service.buscarPorId(req.params.id) //Antes teniamos Number(req.params.id) pero ahora es un string (ObjectId) de mongoDB
     if (!item) return res.status(404).json({ error: 'Tarea no encontrada', status: 404 })
 
-    const error = validarTask(req.body)
-    if (error) return res.status(400).json({ error: error, status: 400 })
-
-    const actualizado = service.actualizar(item.id, req.body)
+    let actualizado;
+    try {
+        actualizado = await service.actualizar(item.id, req.body)
+    }
+    // ahora la validación de los campos se hace en el service usando el schema, no en el controller
+    catch (error) {
+        if (error.name === "ValidationError") {
+            const errores = Object.values(error.errors).map(e => e.message)
+            return res.status(400).json({ errores })
+        }
+        res.status(500).json({ message: error.message })
+    }
     res.status(200).json({ data: actualizado, status: 200 })
 }
 
-export function eliminar(req, res) {
-    const item = service.buscarPorId(Number(req.params.id))
+export async function eliminar(req, res) {
+    const item = await service.buscarPorId(req.params.id) //Antes teniamos Number(req.params.id) pero ahora es un string (ObjectId) de mongoDB
     if (!item) return res.status(404).json({ error: 'Tarea no encontrada', status: 404 })
-    const eliminado = service.eliminar(item.id)
+    const eliminado = await service.eliminar(item.id)
     res.status(200).json({ data: eliminado, status: 200 })
 }
