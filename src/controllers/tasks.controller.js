@@ -7,7 +7,7 @@ export async function listar(req, res) {
 
 export async function obtener(req, res) {
     const item = await service.buscarPorId(req.params.id) //Antes teniamos Number(req.params.id) pero ahora es un string (ObjectId) de mongoDB
-    if (!item) return res.status(404).json({ error: 'Tarea no encontrada', status: 404 })
+    if (!item) return res.status(404).json({ message: 'Tarea no encontrada', status: 404 })
     res.json(item)
 }
 
@@ -29,7 +29,7 @@ export async function crear(req, res) {
 
 export async function actualizar(req, res) {
     const item = await service.buscarPorId(req.params.id) //Antes teniamos Number(req.params.id) pero ahora es un string (ObjectId) de mongoDB
-    if (!item) return res.status(404).json({ error: 'Tarea no encontrada', status: 404 })
+    if (!item) return res.status(404).json({ message: 'Tarea no encontrada', status: 404 })
 
     let actualizado;
     try {
@@ -48,7 +48,7 @@ export async function actualizar(req, res) {
 
 export async function eliminar(req, res) {
     const item = await service.buscarPorId(req.params.id) //Antes teniamos Number(req.params.id) pero ahora es un string (ObjectId) de mongoDB
-    if (!item) return res.status(404).json({ error: 'Tarea no encontrada', status: 404 })
+    if (!item) return res.status(404).json({ message: 'Tarea no encontrada', status: 404 })
     const eliminado = await service.eliminar(item.id)
-    res.status(200).json({ data: eliminado, status: 200 })
+    res.status(204).json({ data: eliminado, status: 204 })
 }
