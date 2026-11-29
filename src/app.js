@@ -5,8 +5,8 @@ import cors from 'cors'
 
 const app = express()
 
-// desarrollo: solo tu Vite
-app.use(cors({ origin: 'http://localhost:5173' }))
+/* // desarrollo: solo tu Vite
+app.use(cors({ origin: 'http://localhost:5173' })) */
 
 // producción: los dominios reales
 app.use(cors({
