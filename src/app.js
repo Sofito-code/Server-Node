@@ -10,7 +10,7 @@ app.use(cors({ origin: 'http://localhost:5173' })) */
 
 // producción: los dominios reales
 app.use(cors({
- origin: ['https://tareas-crud-mui.vercel.app/'],
+ origin: ['https://tareas-crud-mui.vercel.app'],
  methods: ['GET', 'POST', 'PUT', 'DELETE']
 }))
 
