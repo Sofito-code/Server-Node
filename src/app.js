@@ -5,13 +5,15 @@ import cors from 'cors'
 
 const app = express()
 
-/* // desarrollo: solo tu Vite
-app.use(cors({ origin: 'http://localhost:5173' })) */
+// desarrollo: solo tu Vite
+/*app.use(cors({ origin: 'http://localhost:5173' }))*/
 
 // producción: los dominios reales
 app.use(cors({
- origin: ['https://tareas-crud-mui.vercel.app'],
- methods: ['GET', 'POST', 'PUT', 'DELETE']
+    origin: [
+        'https://tareas-crud-mui.vercel.app',
+        'https://tareas-crud-mui-58cq.vercel.app'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE']
 }))
 
 // middlewares globales, en orden
