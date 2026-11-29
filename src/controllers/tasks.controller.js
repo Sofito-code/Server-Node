@@ -2,7 +2,7 @@ import * as service from '../services/tasks.service.js'
 
 export async function listar(req, res) {
     const datos = await service.listar(req.query)
-    res.json({ total: datos.length, datos, status: 200 })
+    res.json({ total: datos.length, data: datos, status: 200 })
 }
 
 export async function obtener(req, res) {

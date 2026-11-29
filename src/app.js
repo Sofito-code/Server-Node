@@ -1,8 +1,18 @@
 import express from 'express'
 import tasksRouter from './routes/tasks.routes.js'
 import { logger } from './middlewares/logger.js'
+import cors from 'cors'
 
 const app = express()
+
+// desarrollo: solo tu Vite
+app.use(cors({ origin: 'http://localhost:5173' }))
+
+// producción: los dominios reales
+/* app.use(cors({
+ origin: ['https://miapp.vercel.app'], //Temporal
+ methods: ['GET', 'POST', 'PUT', 'DELETE']
+})) */
 
 // middlewares globales, en orden
 app.use(express.json())
